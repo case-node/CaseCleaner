@@ -1,20 +1,15 @@
-[casecleaner-readme.md](https://github.com/user-attachments/files/36599260/casecleaner-readme.md)
-# CASE CLEANER
+# CASE CLEANER v2.0
 
-A lightweight, zero-telemetry Windows 11 system cleaner built with Python and Tkinter. Designed to replace bloated third-party utilities with a fast, transparent, dark-cyan cyberpunk interface.
+A lightweight, zero-telemetry Windows 10/11 system cleaner built with Python and Tkinter. Features a `netrecon`-inspired neon cyan & purple cyber-ops interface with real-time size analysis, multi-profile browser support, age-threshold filtering, and cleanup history.
 
-## Features
+## What's New in v2.0
 
-* **Zero Telemetry & Offline:** No background services, no auto-updaters, no nag screens.
-* **Dry Run / Preview Mode:** Scan all selected targets and preview exact item counts and reclaimable disk space before deleting anything.
-* **Safe, High-Value Targets:**
-  * User Temp & Windows Temp
-  * Windows Update & Delivery Optimization Caches
-  * Crash Dumps, Minidumps & Windows Error Reports
-  * Legacy Windows Web Cache (`INetCache`)
-  * Browser Caches (Chrome, Edge, Brave, Firefox, Waterfox)
-  * App Caches & Logs (Discord, Steam Web Cache, Spotify, OneDrive Logs, Snip & Sketch Temp, Sublime Text Cache)
-  * Recycle Bin & Windows Thumbnail Cache (automatically restarts Explorer to unlock `thumbcache_*.db`)
+* **Neon Cyber-Ops UI (`netrecon` Style):** Windows 10/11 dark DWM titlebar, bracketed telemetry HUD cards, segmented view tabs (`Targets`, `System Log`, `History`), quick-filter chips, search bar, and toggleable plain-English hover hints (`HINTS: ON / OFF`).
+* **Automatic Pre-Scan Analysis:** Non-destructively calculates real disk usage and file counts per target on startup—including actual Recycle Bin size via `SHQueryRecycleBinW`.
+* **Multi-Profile Browser Detection:** Automatically discovers caches across *all* profiles (`Default`, `Profile 1`, etc.) for Chrome, Edge, Brave, Vivaldi, Opera/GX, Firefox, and Waterfox.
+* **Age-Threshold Filter:** Optionally restrict cleanup to files older than `1`, `7`, or `30` days so active session files stay untouched.
+* **Developer & Custom Targets:** Opt-in developer caches (`pip`, `npm`, `uv`, `NuGet`) plus persistent user-added custom folders (`cleaner_config.json`).
+* **Cleanup History & Exports:** Tracks cumulative lifetime reclaimed space (`cleaner_history.json`) and exports reports to CSV or JSON.
 * **Performance-Safe by Design:** Intentionally excludes GPU/DirectX shader caches, Windows Prefetch, Font Cache, and `C:\Windows\Installer` so cleaning never causes game stuttering or broken uninstallers.
 
 ## Requirements
@@ -23,6 +18,8 @@ A lightweight, zero-telemetry Windows 11 system cleaner built with Python and Tk
 * Python 3.12+ (Standard Library only—no external packages required to run)
 
 ## Run from Source
+
+Keep `cleaner_gui.pyw` and `case_theme.py` in the same folder:
 
 ```powershell
 py cleaner_gui.pyw
@@ -33,5 +30,5 @@ py cleaner_gui.pyw
 Requires `pyinstaller` (`py -m pip install pyinstaller`):
 
 ```powershell
-py -m PyInstaller --onefile --windowed --uac-admin --icon="cleaner.ico" --add-data "cleaner.ico;." --name "CaseCleaner" cleaner_gui.pyw
+py -m PyInstaller --onefile --windowed --uac-admin --icon="cleaner.ico" --add-data "cleaner.ico;." --hidden-import case_theme --name "CaseCleaner" cleaner_gui.pyw
 ```
